@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -122,7 +122,11 @@
   	";
   };
 
-  # programs.opencode.enable = true;
+  # Tracks the latest OpenCode release via inputs.opencode-flake.
+  programs.opencode = {
+    enable = true;
+    package = inputs.opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+  };
   
   programs.zoxide.enable = true;
   programs.zsh =  {
@@ -198,6 +202,7 @@
   home.sessionVariables = {
     EDITOR = "micro";
 	GSK_RENDERER = "ngl";
+	OPENCODE_DISABLE_AUTOUPDATE = "true";
   };
 
   # Let Home Manager install and manage itself.
