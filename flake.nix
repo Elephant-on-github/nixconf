@@ -9,10 +9,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Auto-updated daily to the latest OpenCode release (independent of nixpkgs pin).
-    opencode-flake = {
-      url = "github:Hy4ri/opencode-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+    # Official OpenCode flake: builds from source with Bun (tracking upstream dev).
+    # Keeps its own nixpkgs pin for Bun 1.4.4; the project's nixpkgs is older.
+    opencode = {
+      url = "github:anomalyco/opencode";
     };
   };
 
