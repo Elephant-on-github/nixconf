@@ -143,6 +143,11 @@
 
   #flakes
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # Expose the real Nix glibc loader at /lib64/ld-linux-x86-64.so.2 so the
+  # OpenCode release binary can run natively. The Home Manager module wraps the
+  # binary without going through the loader by hand; see hosts/default/home.nix.
+  environment.ldso = "${pkgs.stdenv.cc.bintools.dynamicLinker}";
   
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

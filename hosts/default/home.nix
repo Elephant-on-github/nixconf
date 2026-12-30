@@ -1,4 +1,33 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
+
+let
+  # opencode-flake wraps the release binary in ld.so, which makes the binary's
+  # process.execPath point at ld.so. OpenCode v2 re-executes process.execPath
+  # for its background server ("serve --service"), so that fails with
+  # "serve: error while loading shared libraries". Run the unmodified binary
+  # through the real glibc loader exposed by environment.ldso instead.
+  opencode =
+    inputs.opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode.overrideAttrs
+      (old: {
+        installPhase = ''
+          runHook preInstall
+          mkdir -p $out/lib/opencode $out/bin
+          install -Dm755 opencode $out/lib/opencode/opencode
+          makeWrapper $out/lib/opencode/opencode $out/bin/opencode \
+            --set OPENCODE_DISABLE_AUTOUPDATE true \
+            --prefix PATH : ${lib.makeBinPath [ pkgs.ripgrep ]} \
+            --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+              pkgs.glibc
+              pkgs.stdenv.cc.cc
+              pkgs.wayland
+              pkgs.alsa-lib
+              pkgs.libpulseaudio
+              pkgs.libxcb
+            ]}
+          runHook postInstall
+        '';
+      });
+in
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -125,7 +154,7 @@
   # Tracks the latest OpenCode release via inputs.opencode-flake.
   programs.opencode = {
     enable = true;
-    package = inputs.opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+    package = opencode;
   };
   
   programs.zoxide.enable = true;
