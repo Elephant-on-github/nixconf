@@ -121,6 +121,8 @@
     
   	";
   };
+
+  programs.opencode.enable = true;
   
   programs.zoxide.enable = true;
   programs.zsh =  {
