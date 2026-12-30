@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -27,7 +27,12 @@
 	pkgs.swaybg
 	pkgs.ripgrep
 	pkgs.fzf
+	pkgs.fd
+	pkgs.git
+	pkgs.gh
+	pkgs.ulauncher
 
+		
 	pkgs.gnomeExtensions.vitals
 	
     # # It is sometimes useful to fine-tune packages, for example, by applying
@@ -116,6 +121,12 @@
     
   	";
   };
+
+  # Built from source with Bun via the official OpenCode flake (rolling).
+  programs.opencode = {
+    enable = true;
+    package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+  };
   
   programs.zoxide.enable = true;
   programs.zsh =  {
@@ -127,6 +138,7 @@
 	   ll = "ls -l";
 	   update = "sudo nixos-rebuild switch";
 	   cat = "bat";
+	   nixcom  = "git add . && git commit . -m $1";
 	};
 	history.size = 10000;
 	oh-my-zsh = {
@@ -171,6 +183,7 @@
     	  play = [ "<Shift><Control>space" ];
     	  custom-keybindings = [
     	    "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+    	    "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
     	   ];
     	};
     	"org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
@@ -178,12 +191,18 @@
     		  command = "wezterm";
     		  binding = "<Super>Return";
     	};
+    	"org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
+    	    		  name = "launcher";
+    	    		  command = "ulauncher";
+    	    		  binding = "<Super>space";
+    	};
     };
   };
   
   home.sessionVariables = {
     EDITOR = "micro";
-	GSK_RENDERER = "cairo";
+	GSK_RENDERER = "ngl";
+	OPENCODE_DISABLE_AUTOUPDATE = "true";
   };
 
   # Let Home Manager install and manage itself.
