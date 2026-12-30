@@ -194,7 +194,7 @@
   
   home.sessionVariables = {
     EDITOR = "micro";
-	GSK_RENDERER = "cairo";
+	GSK_RENDERER = "ngl";
   };
 
   # Let Home Manager install and manage itself.
