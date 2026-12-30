@@ -134,7 +134,7 @@
 	   ll = "ls -l";
 	   update = "sudo nixos-rebuild switch";
 	   cat = "bat";
-	   nixcom  = "git add . && git commit . -m $1"
+	   nixcom  = "git add . && git commit . -m $1";
 	};
 	history.size = 10000;
 	oh-my-zsh = {
