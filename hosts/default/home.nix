@@ -125,7 +125,7 @@
   # Built from source with Bun via the official OpenCode flake (rolling dev).
   programs.opencode = {
     enable = true;
-    package = inputs.opencode.packages.${pkgs.system}.opencode;
+    package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
   };
   
   programs.zoxide.enable = true;
