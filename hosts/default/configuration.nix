@@ -8,6 +8,7 @@
   imports = [ ./hardware-configuration.nix modules/common.nix ];
 
   # Bootloader (BIOS default for this VM; UEFI hosts should use systemd-boot).
+  boot.loader.grub.enable = true;
   boot.loader.grub.device = lib.mkDefault "/dev/sda";
   boot.loader.grub.useOSProber = lib.mkDefault false;
 

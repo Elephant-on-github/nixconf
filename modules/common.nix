@@ -5,11 +5,7 @@
 { config, pkgs, lib, host, ... }:
 
 {
-  # Bootloader (BIOS default; override per host or enable systemd-boot for UEFI).
-  boot.loader.grub.enable = true;
-  boot.loader.grub.device = lib.mkDefault "/dev/sda";
-  boot.loader.grub.useOSProber = lib.mkDefault false;  # silences harmless os-prober / lsblk noise
-
+  # Bootloader device/OSProber are host-specific (set in hosts/<host>/configuration.nix).
   networking.hostName = lib.mkDefault "nixos";
   networking.networkmanager.enable = true;
 
