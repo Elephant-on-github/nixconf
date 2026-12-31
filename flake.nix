@@ -10,9 +10,10 @@
     };
 
     # Official OpenCode flake: builds from source with Bun (tracking upstream dev).
-    # Keeps its own nixpkgs pin for Bun 1.4.4; the project's nixpkgs is older.
+    # Follow this flake's nixpkgs so the whole graph shares one package set.
     opencode = {
       url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

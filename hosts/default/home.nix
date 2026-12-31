@@ -122,10 +122,10 @@
   	";
   };
 
-  # Built from source with Bun via the official OpenCode flake (rolling).
+  # Built from source with Bun via the official OpenCode flake (rolling dev).
   programs.opencode = {
     enable = true;
-    package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+    package = inputs.opencode.packages.${pkgs.system}.opencode;
   };
   
   programs.zoxide.enable = true;
@@ -157,7 +157,7 @@
     settings = {
     	"org/gnome/shell" = {
     	  disable-user-extensions = false;
-    	  disabled-extensions = "disabled";
+    	  disabled-extensions = [ ];
     	  enabled-extensions = [
 			"Vitals@CoreCoding.com"
     	  ];
