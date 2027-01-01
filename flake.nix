@@ -20,7 +20,7 @@
   outputs = inputs@{ nixpkgs, home-manager, ... }: {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };  # Pass inputs here
+        specialArgs = { inherit inputs; host = { isVirtualbox = true; }; };
         modules = [
           ./hosts/default/configuration.nix
           home-manager.nixosModules.home-manager 
