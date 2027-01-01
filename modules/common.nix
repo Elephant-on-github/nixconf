@@ -5,6 +5,8 @@
 { pkgs, lib, host, ... }:
 
 {
+  imports = [ ./stylix.nix ];
+
   # Bootloader device/OSProber are host-specific (set in hosts/<host>/configuration.nix).
   networking.hostName = lib.mkDefault "nixos";
   networking.networkmanager.enable = true;

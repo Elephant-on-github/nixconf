@@ -1,20 +1,35 @@
 # nixconf
 
 My NixOS dotfiles — a single flake managing a GNOME desktop on NixOS unstable,
-with Home Manager and OpenCode built from source via the official anomalyco/opencode flake.
+with Home Manager, Stylix theming, and OpenCode built from source via the official
+anomalyco/opencode flake.
 
 ## Layout
 
 ```
 flake.nix                # inputs + nixosConfigurations
 flake.lock               # pinned inputs
+assets/olympus.png       # wallpaper used by Stylix
 modules/common.nix       # settings shared by all hosts
+modules/stylix.nix       # wallpaper-derived palette, fonts, opacity
 hosts/default/           # one host
   configuration.nix      # host-specific overrides
   hardware-configuration.nix  # generated per machine — do not copy between hosts
   home.nix               # Home Manager config for user `eagle`
 .github/workflows/ci.yml # nix flake check + deadnix on every push/PR
 ```
+
+## Theming
+
+Stylix is enabled system-wide in `modules/stylix.nix` and inherits into Home
+Manager automatically. Its base16 palette is generated from `assets/olympus.png`
+(no hand-picked `base16Scheme`), skewed dark via `stylix.polarity`. Change the
+image or polarity there to re-theme GNOME, GDM, GRUB, WezTerm, GTK/Qt apps and
+more in one place. After rebuilding, inspect the generated colors at
+`/etc/stylix/palette.html`.
+
+Stylix, `nixpkgs` and `home-manager` all track unstable/rolling branches — update
+them together with `nix flake update` to avoid version mismatches.
 
 ## Clone onto a fresh install
 
