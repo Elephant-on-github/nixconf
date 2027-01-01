@@ -20,8 +20,16 @@ jobs:
 
       - uses: DeterminateSystems/magic-nix-cache-action@v15
 
+      # Stylix imports the image-generated palette during evaluation, so the
+      # palette generator derivation must exist before `--no-build` checks.
+      - name: Build generated Stylix palette
+        run: nix build --no-link --show-trace .#nixosConfigurations.nixos.config.stylix.generated.json
+
       - name: Evaluate NixOS configuration
         run: NIX_ABORT_ON_WARN=1 nix flake check --no-build --show-trace
+
+      - name: Print lock file
+        run: cat flake.lock
 
       - name: Check for unused Nix bindings
         run: nix run github:astro/deadnix -- --fail --exclude hosts/default/hardware-configuration.nix .
