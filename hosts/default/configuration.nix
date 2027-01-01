@@ -5,7 +5,7 @@
 { lib, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix modules/common.nix ];
+  imports = [ ./hardware-configuration.nix ../../modules/common.nix ];
 
   # Bootloader (BIOS default for this VM; UEFI hosts should use systemd-boot).
   boot.loader.grub.enable = true;

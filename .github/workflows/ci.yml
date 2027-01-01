@@ -21,18 +21,7 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@v15
 
       - name: Evaluate NixOS configuration
-        run: |
-          set +e
-          NIX_ABORT_ON_WARN=1 nix flake check --no-build --show-trace 2>&1 | tee /tmp/nix-check.log
-          status=${PIPESTATUS[0]}
-          if [ "$status" -ne 0 ]; then
-            msg=$(sed -n '/^error:/,$p' /tmp/nix-check.log | tail -n 35 | tr '\r\n' '  ' | head -c 2500)
-            echo "::error::Nix flake check failed: ${msg}"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            tail -n 80 /tmp/nix-check.log >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$status"
+        run: NIX_ABORT_ON_WARN=1 nix flake check --no-build --show-trace
 
       - name: Check for unused Nix bindings
         run: nix run github:astro/deadnix -- --fail --exclude hosts/default/hardware-configuration.nix .
