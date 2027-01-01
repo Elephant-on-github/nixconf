@@ -2,7 +2,7 @@
 # Host-specific values (disk UUIDs, bootloader device, virtualization flags)
 # live in hosts/<host>/configuration.nix and the per-machine
 # hardware-configuration.nix produced by `nixos-generate-config`.
-{ config, pkgs, lib, host, ... }:
+{ pkgs, lib, host, ... }:
 
 {
   # Bootloader device/OSProber are host-specific (set in hosts/<host>/configuration.nix).

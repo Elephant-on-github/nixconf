@@ -17,7 +17,7 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, self, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, ... }: {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; host = { isVirtualbox = true; }; };

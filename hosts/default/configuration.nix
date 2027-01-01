@@ -2,7 +2,7 @@
 # Generic settings live in modules/common.nix. Disk UUIDs and modules are
 # generated per machine by `nixos-generate-config --root /mnt` into
 # hardware-configuration.nix — do not copy that file between hosts.
-{ config, pkgs, lib, host, ... }:
+{ lib, ... }:
 
 {
   imports = [ ./hardware-configuration.nix modules/common.nix ];
