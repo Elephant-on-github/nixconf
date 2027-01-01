@@ -48,7 +48,7 @@ hosts/default/           # one host
    - BIOS: `boot.loader.grub.device = "/dev/nvme0n1";` (or your real disk).
    - UEFI: switch to `boot.loader.systemd-boot.enable = true;` plus
      `boot.loader.efi.canTouchEfiVariables = true;`.
-   - Remove `virtualisation.virtualbox.guest.enable = true;` unless on VirtualBox.
+   - On non-VirtualBox hosts, set `host.isVirtualbox = false;` in `flake.nix` (or omit `host` entirely) so VirtualBox guest additions stay disabled.
 
 5. Install:
 
